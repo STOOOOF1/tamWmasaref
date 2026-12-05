@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بطاقات التمويل الإسلامي</title>
+<script>try{var t=localStorage.getItem("tamwil-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 
 <style>
 @font-face{font-family:Tajawal;src:url(../../assets/fonts/Tajawal-Regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:Tajawal;src:url(../../assets/fonts/Tajawal-Medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:Tajawal;src:url(../../assets/fonts/Tajawal-Bold.ttf);font-weight:700;font-display:swap}@font-face{font-family:Tajawal;src:url(../../assets/fonts/Tajawal-ExtraBold.ttf);font-weight:800;font-display:swap}@font-face{font-family:Tajawal;src:url(../../assets/fonts/Tajawal-Black.ttf);font-weight:900;font-display:swap}
@@ -84,20 +85,78 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .body table.w{font-size:12.5px;table-layout:fixed}.body table.w th,.body table.w td{padding:4px 3px}
 .lvdesc{margin:0 0 10px;font-size:14px;color:var(--mut);text-align:center}
 .close{float:left;background:var(--tealL);color:var(--teal);font-weight:800;padding:0 12px}
+
+:root{--goldT:light-dark(#7a5a16,#e6c27a);--good:light-dark(#2e8b6a,#5cc49a);--goodL:light-dark(#d6ede6,#163a2e)}
+.hbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.theme{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px}
+.theme button{min-height:36px;padding:0 8px;background:none;color:var(--mut);font-size:13px;font-weight:800;border-radius:11px}
+.theme button.on{background:var(--tealL);color:var(--teal)}
+.theme button span{display:none}@media(min-width:460px){.theme button span{display:inline}}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:12px}
+.tabs button{flex:1;font-weight:800;font-size:14px;border-radius:10px;padding:6px;background:none;color:var(--mut);min-height:40px;line-height:1.3}
+.tabs button.on{background:var(--teal);color:#fff}:root[data-theme=dark] .tabs button.on{background:#1b7f7a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button.on,:root:not([data-theme=light]) .qact .pri{background:#1b7f7a}}
+.qz h2{font-size:19px;color:var(--ink);line-height:1.6}
+.qz .lead{color:var(--mut);font-size:14.5px;line-height:1.8;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{font-weight:800;font-size:13.5px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 13px;min-height:38px}
+.chips button.on{border-color:var(--teal);background:var(--tealL);color:var(--teal)}
+.chips button small{font-weight:500;color:var(--mut)}.chips button:disabled{opacity:.4;cursor:default}
+.lbl{font-size:13px;font-weight:800;color:var(--mut);margin-bottom:6px}
+.dif{display:inline-block;border-radius:99px;padding:1px 9px;font-weight:800;font-size:12px}
+.dif1{background:var(--goodL);color:var(--good)}.dif2{background:var(--goldL);color:var(--goldT)}.dif3{background:var(--roseL);color:var(--rose)}
+.les{color:var(--mut);font-size:12.5px;font-weight:700;margin-inline-start:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:right;font-size:15.5px;line-height:1.7;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px}
+.opt .m{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;margin-top:2px}
+.opt.sel{border-color:var(--teal);background:var(--tealL)}.opt.sel .m{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.opt.right{border-color:var(--good);background:var(--goodL)}.opt.right .m{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--rose);background:var(--roseL)}.opt.wrong .m{background:var(--rose);border-color:var(--rose);color:#fff}
+.opt:disabled{cursor:default}
+.hint{margin-top:10px;background:var(--goldL);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.75}
+.fb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.fb.good{background:var(--goodL)}.fb.bad{background:var(--roseL)}.fb b{display:block;margin-bottom:2px}
+.qact{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.qact button{font-weight:800;padding:0 14px;font-size:15px}
+.qact .pri{flex:1;background:var(--teal);color:#fff}:root[data-theme=dark] .qact .pri{background:#1b7f7a}
+.qact .sec{background:var(--tealL);color:var(--teal)}.qact .gold{background:var(--goldL);color:var(--goldT)}
+.qact button:disabled{opacity:.4;cursor:default}
+.qdots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}
+.qdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.qdots i.a{background:var(--teal2)}.qdots i.r{background:var(--good)}.qdots i.w{background:var(--rose)}.qdots i.c{outline:2px solid var(--gold);outline-offset:1px}
+.score{text-align:center;padding:6px 0 10px}.score .big{font-size:44px;font-weight:900;color:var(--teal);line-height:1.2}.score p{color:var(--mut);font-size:14px;margin:4px 0}
+.brk{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}
+.rev{border-top:1px solid var(--line);padding:10px 0}.rev .q{font-weight:800;font-size:14.5px;line-height:1.7}
+.rev .a{font-size:13.5px;line-height:1.75;margin-top:4px}.rev .a .y{color:var(--rose);font-weight:700}.rev .a .c{color:var(--good);font-weight:700}
+.rev .ex{font-size:13.5px;color:var(--mut);line-height:1.75;margin-top:4px;background:var(--bg);border-radius:10px;padding:7px 10px}
+.eq{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);margin:12px 0}
+.eq .h{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;margin-bottom:4px}
+.eq .t{font-weight:700;font-size:16px;line-height:1.7}
+.eq textarea{width:100%;min-height:130px;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:15.5px;line-height:1.8;resize:vertical;background:var(--card);color:var(--ink)}
+.eq textarea:focus{outline:2px solid var(--teal2);border-color:var(--teal2)}
+.eq .wc{font-size:12.5px;color:var(--mut);margin-top:2px;min-height:1em}
+.enote{background:var(--goldL);border-right:4px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.75}
+.small{font-size:13px;color:var(--mut);line-height:1.7}
+.fin .p3{background:var(--goldL);color:var(--goldT)}
 </style></head><body>
 <div class="wrap">
-<header><div><h1>بطاقات التمويل الإسلامي</h1><small>والمصارف الإسلامية · 10 دروس · 157 بطاقة</small></div><button class="menuBtn" id="menu">☰ القائمة</button></header>
+<header><div><h1>بطاقات التمويل الإسلامي</h1><small>والمصارف الإسلامية · 10 دروس · 157 بطاقة</small></div><div class="hbtns"><div class="theme" id="theme" role="group" aria-label="المظهر"><button data-t="light" title="مشمس">☀️<span> مشمس</span></button><button data-t="dark" title="مظلم">🌙<span> مظلم</span></button><button data-t="auto" title="تلقائي حسب الجهاز">🌓<span> تلقائي</span></button></div><button class="menuBtn" id="menu">☰ القائمة</button></div></header>
 <div class="total"><div class="row"><span>التقدم الكلي</span><span id="tot"></span></div><div class="bar"><i id="totBar"></i></div></div>
 <div class="notice" id="notice" hidden><b>تنبيه: جُدّدت البطاقات</b><p>أُعيد بناء البطاقات في أربعة مستويات، يمر كل مستوى على المنهج كاملًا: نظرة شاملة، ثم تصور متوسط، ثم تصور متكامل، ثم الإتقان. ولهذا صُفّر التقدم القديم وروابطه، <b>والأفضل أن تبدأ من المستوى الأول</b>.</p><button id="noticeOk">فهمت، أبدأ من البداية</button></div>
 <div class="levels" id="levels"></div>
 <p class="lvdesc" id="lvdesc"></p>
 <div class="link"><button id="copy">🔗 انسخ رابط تقدّمك</button><p>احفظه في المفضلة: يعيدك إلى موضعك وما أنجزته ولو مُسح حفظ المتصفح.</p></div>
+<div class="tabs" id="tabs"></div>
 <main id="stage"></main>
 </div>
 <div class="sheet" id="sheet"><div class="pn"><button class="close" id="closeS">إغلاق</button><h3 id="sTitle"></h3><div id="sList"></div>
 <button class="rst" id="rst">إعادة تعيين تقدّم هذا المستوى</button>
 <div class="confirm" id="cf"><button class="y" id="cy">نعم، أعِد التعيين</button><button class="n" id="cn">تراجع</button></div></div></div>
 <div class="toast" id="toast"></div>
+<script src="../mudhakkirat/quiz-data.js"></script>
+<script src="../mudhakkirat/essay-data.js"></script>
+<script src="../mudhakkirat/ref-data.js"></script>
+<script src="levels-quiz.js"></script>
 <script>
 {
 const BASE="";
@@ -286,9 +345,9 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");cle
 function nextOf(n){const cs=lvCards(n);return cs.find(c=>!S.done[c.id])}
 function head(){const all=CARDS.length,d=Object.keys(S.done).filter(k=>CARDS.some(c=>c.id===k)).length;$("tot").textContent=`${d} / ${all}`;$("totBar").style.width=(d/all*100)+"%";
  $("levels").innerHTML=LEVELS.map(L=>{const d=doneIn(L.n);return`<button class="lv ${S.level===L.n?"on":""}" data-l="${L.n}">${d===L.total?'<span class="ck">✓</span>':""}<b>المستوى ${L.n}</b>${L.name}<span>${d} / ${L.total}</span><div class="mini"><i style="width:${d/L.total*100}%"></i></div></button>`}).join("");$("lvdesc").textContent=LEVELS.find(L=>L.n===S.level).d}
-function render(){head();const st=$("stage");const L=LEVELS.find(x=>x.n===S.level);const cs=lvCards(S.level);
- if(view==="fin"){const last=S.level===LEVELS[LEVELS.length-1].n;st.innerHTML=`<div class="card"><div class="fin"><div class="big">🎉</div><h2>أتممت المستوى ${L.n}: ${L.name}</h2><p>${last?"أنهيت كل مستويات المقرر، بارك الله لك.":"أحسنت، ثبّتّ هذا المستوى."}</p>${last?"":`<button class="p1" id="nx">انتقل إلى المستوى ${L.n+1}</button>`}<button class="p2" id="rv">راجع بطاقات هذا المستوى</button></div></div>`;
-  if(!last)$("nx").onclick=()=>goLevel(L.n+1);$("rv").onclick=()=>{view="card";cur=cs[0].id;hist=[];render()};P.sync();return}
+function render(){head();renderTabs();if(VIEW==="quiz"){renderQuiz();P.sync();return}if(VIEW==="essay"){renderEssay();P.sync();return}const st=$("stage");const L=LEVELS.find(x=>x.n===S.level);const cs=lvCards(S.level);
+ if(view==="fin"){const last=S.level===LEVELS[LEVELS.length-1].n;st.innerHTML=`<div class="card"><div class="fin"><div class="big">🎉</div><h2>أتممت المستوى ${L.n}: ${L.name}</h2><p>${last?"أنهيت كل مستويات المقرر، بارك الله لك.":"أحسنت، ثبّتّ هذا المستوى."}</p>${last?"":`<button class="p1" id="nx">انتقل إلى المستوى ${L.n+1}</button>`}<button class="p3" id="tq">📝 اختبر نفسك في هذا المستوى</button><button class="p2" id="rv">راجع بطاقات هذا المستوى</button></div></div>`;
+  if(!last)$("nx").onclick=()=>goLevel(L.n+1);$("tq").onclick=()=>{VIEW="quiz";QZ=null;render();window.scrollTo({top:0,behavior:"smooth"})};$("rv").onclick=()=>{view="card";cur=cs[0].id;hist=[];render()};P.sync();return}
  if(!cur||!cs.some(c=>c.id===cur)){const n=nextOf(S.level);if(!n){view="fin";return render()}cur=n.id}
  const c=CARDS.find(x=>x.id===cur),i=cs.findIndex(x=>x.id===cur)+1,left=cs.filter(x=>!S.done[x.id]).length,isD=!!S.done[c.id];
  st.innerHTML=`<div class="card" id="cd"><div class="cin"><div class="meta"><span class="chap">${c.ch}</span><span class="pos">المستوى ${L.n} · بطاقة ${i} من ${cs.length} ${isD?'<span class="done-badge">· ✓ منجزة</span>':""}</span></div><h2>${c.t}</h2><div class="body">${c.b}</div>
@@ -299,7 +358,7 @@ function render(){head();const st=$("stage");const L=LEVELS.find(x=>x.n===S.leve
  $("prev").onclick=()=>{if(hist.length){cur=hist.pop();render()}};
  P.sync()}
 function nextAfter(id,skip){const cs=lvCards(S.level);const k=cs.findIndex(c=>c.id===id);const rest=cs.slice(k+1).concat(cs.slice(0,k+1));return rest.find(c=>!S.done[c.id]&&(!skip||c.id!==id))}
-function goLevel(n){S.level=n;view="card";cur=null;hist=[];save();render();window.scrollTo({top:0,behavior:"smooth"})}
+function goLevel(n){S.level=n;view="card";QZ=null;cur=null;hist=[];save();render();window.scrollTo({top:0,behavior:"smooth"})}
 $("levels").addEventListener("click",e=>{const b=e.target.closest(".lv");if(b)goLevel(+b.dataset.l)});
 $("menu").onclick=()=>{const L=LEVELS.find(x=>x.n===S.level);$("sTitle").textContent=`المستوى ${L.n}: ${L.name}`;
  $("sList").innerHTML=lvCards(S.level).map((c,i)=>`<button class="it ${S.done[c.id]?"d":""} ${c.id===cur?"cur":""}" data-id="${c.id}"><span class="st">${S.done[c.id]?"✓":i+1}</span>${c.t}</button>`).join("");$("cf").classList.remove("open");$("sheet").classList.add("open")};
@@ -312,6 +371,110 @@ $("copy").onclick=async()=>{const u=P.url();let ok=false;try{await navigator.cli
  if(!ok){try{const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(e){}}
  if(ok)toast("نُسخ رابط تقدّمك");else{const st=$("stage");st.insertAdjacentHTML("afterbegin",`<div class="tip" style="margin-bottom:10px;word-break:break-all">انسخ هذا الرابط: ${u}</div>`)}};
 if(!S.seen2){$("notice").hidden=false;$("noticeOk").onclick=()=>{S.seen2=1;save();$("notice").hidden=true;goLevel(1)}}
+
+/* ===== المظهر: مشمس / مظلم / تلقائي ===== */
+function applyTheme(t){const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;
+ try{t==="auto"?localStorage.removeItem("tamwil-theme"):localStorage.setItem("tamwil-theme",t)}catch(e){}
+ $("theme").querySelectorAll("button").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+$("theme").addEventListener("click",e=>{const b=e.target.closest("button");if(b)applyTheme(b.dataset.t)});
+applyTheme(document.documentElement.dataset.theme||"auto");
+/* ===== اختبارات المستوى: اختيارات ومقالي ===== */
+let VIEW="cards",QZ=null,qDiff=0;
+const DN=["الكل","سهل","متوسط","صعب"];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const corr=q=>q.tf?q.a:(q.a||0);
+const qWord=k=>k===1?"سؤال واحد":k===2?"سؤالان":k<=10?k+" أسئلة":k+" سؤالًا";
+const LV=()=>LEVELS.find(x=>x.n===S.level);
+const lesTag=l=>l?"الدرس "+l:"جامع بين الدروس";
+const mcqOf=n=>(LVQ[n]||[]).map(([l,i])=>Object.assign({l},QUIZ[l][i])).concat(n===4?LVQ_X.map(q=>Object.assign({l:0},q)):[]);
+const essOf=n=>(LVE[n]||[]).map(([l,i])=>Object.assign({l},ESSAY[l][i])).concat(n===4?LVE_X.map(e=>Object.assign({l:0},e)):[]);
+function renderTabs(){const n=S.level;$("tabs").innerHTML=`<button data-v="cards" class="${VIEW==="cards"?"on":""}">🃏 البطاقات</button><button data-v="quiz" class="${VIEW==="quiz"?"on":""}">📝 اختبار المستوى ${n}</button><button data-v="essay" class="${VIEW==="essay"?"on":""}">✍️ مقالي المستوى ${n}</button>`;
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(VIEW===b.dataset.v)return;VIEW=b.dataset.v;if(VIEW==="cards"&&view==="fin"&&lvCards(S.level).some(c=>!S.done[c.id]))view="card";render()})}
+function startQuiz(pool){QZ={lv:S.level,items:shuf(pool).map(q=>({q,ord:q.tf?q.o.map((_,i)=>i):shuf(q.o.map((_,i)=>i)),pick:null,checked:false,hint:false})),i:0,done:false};render();window.scrollTo({top:0,behavior:"smooth"})}
+function renderQuiz(){const n=S.level,all=mcqOf(n),st=$("stage");
+ if(!QZ||QZ.lv!==n){const cnt=d=>all.filter(q=>!d||q.d===d).length;S.qbest=S.qbest||{};const best=S.qbest[n];if(qDiff&&!cnt(qDiff))qDiff=0;
+  st.innerHTML=`<div class="card"><div class="cin qz">
+   <div class="meta"><span class="chap">اختبار</span><span class="pos">المستوى ${n} · ${LV().name}</span></div>
+   <h2>اختبر فهمك لبطاقات «${LV().name}»</h2>
+   <p class="lead">أسئلة اختيارية تناسب هذا المستوى، وتشمل الدروس العشرة${n===4?"، ومعها أسئلة جامعة بين الصيغ":""}. اختر الإجابة، ثم اضغط «تحقق» لتعرف الصواب فورًا، أو تابع دون تحقق وتظهر لك النتيجة والشرح كاملًا في النهاية. ولكل سؤال تلميح إن احتجته.</p>
+   <div class="lbl">مستوى الصعوبة</div>
+   <div class="chips" id="dchips">${DN.map((t,d)=>`<button data-d="${d}" class="${qDiff===d?"on":""}" ${cnt(d)?"":"disabled"}>${t} <small>(${cnt(d)})</small></button>`).join("")}</div>
+   ${best?`<p class="lead">أفضل نتيجة سابقة: <b>${best.s} / ${best.t}</b> (${best.d})</p>`:""}
+   <div class="qact"><button class="pri" id="qStart">ابدأ الاختبار (${qWord(cnt(qDiff))}) ←</button></div>
+   <p class="small">وللتدرب على الأسئلة المقالية لهذا المستوى افتح تبويب «مقالي المستوى ${n}».</p>
+  </div></div>`;
+  $("dchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{qDiff=+b.dataset.d;renderQuiz()});
+  $("qStart").onclick=()=>startQuiz(all.filter(q=>!qDiff||q.d===qDiff));return}
+ if(QZ.done)return renderResult();
+ const it=QZ.items[QZ.i],q=it.q,c=corr(q),last=QZ.i===QZ.items.length-1,ok=it.pick===c;
+ const cls=k=>{if(!it.checked)return it.pick===k?"sel":"";if(k===c)return "right";if(k===it.pick)return "wrong";return ""};
+ const mk=["أ","ب","ج","د","هـ"];
+ st.innerHTML=`<div class="card"><div class="cin qz">
+  <div class="meta"><span><span class="dif dif${q.d}">${DN[q.d]}</span><span class="les">${lesTag(q.l)}</span></span><span class="pos">سؤال ${QZ.i+1} من ${QZ.items.length}</span></div>
+  <h2>${q.tf?"صحيح أم خطأ؟ ":""}${esc(q.q)}</h2>
+  <div class="opts">${it.ord.map((k,j)=>`<button class="opt ${cls(k)}" data-k="${k}" ${it.checked?"disabled":""}><span class="m">${it.checked&&k===c?"✓":it.checked&&k===it.pick?"✗":mk[j]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div>
+  ${it.hint&&!it.checked?`<div class="hint">💡 ${esc(q.h)}</div>`:""}
+  ${it.checked?`<div class="fb ${ok?"good":"bad"}"><b>${ok?"✓ إجابة صحيحة":"✗ إجابة خاطئة، والصواب: "+esc(q.o[c])}</b>${esc(q.e)}</div>`:""}
+  <div class="qact">
+   ${it.checked?"":`<button class="gold" id="qHint" ${it.hint?"disabled":""}>💡 تلميح</button><button class="sec" id="qCheck" ${it.pick===null?"disabled":""}>تحقق</button>`}
+   <button class="pri" id="qNext">${last?"اعرض النتيجة النهائية":"التالي ←"}</button>
+  </div>
+  <div class="sub"><button id="qPrev" ${QZ.i?"":"disabled style='opacity:.4'"}>→ السابق</button><button id="qEnd">إنهاء واعرض النتيجة</button></div>
+  <div class="qdots">${QZ.items.map((x,j)=>`<i class="${x.checked?(x.pick===corr(x.q)?"r":"w"):x.pick!==null?"a":""} ${j===QZ.i?"c":""}"></i>`).join("")}</div>
+ </div></div>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{it.pick=+b.dataset.k;renderQuiz()});
+ if(!it.checked){$("qHint").onclick=()=>{it.hint=true;renderQuiz()};$("qCheck").onclick=()=>{it.checked=true;renderQuiz()}}
+ $("qNext").onclick=()=>{if(last)finishQuiz();else{QZ.i++;renderQuiz()}window.scrollTo({top:0,behavior:"smooth"})};
+ $("qPrev").onclick=()=>{if(QZ.i){QZ.i--;renderQuiz()}};
+ $("qEnd").onclick=()=>{const un=QZ.items.filter(x=>x.pick===null).length;if(un&&!confirm(`بقي ${qWord(un)} بلا إجابة وستُحسب خطأ. هل تريد إنهاء الاختبار؟`))return;finishQuiz()}}
+function finishQuiz(){QZ.done=true;const s=QZ.items.filter(x=>x.pick===corr(x.q)).length,t=QZ.items.length;
+ S.qbest=S.qbest||{};const b=S.qbest[QZ.lv];if(!b||s/t>b.s/b.t)S.qbest[QZ.lv]={s,t,d:DN[qDiff]};save();renderResult();window.scrollTo({top:0,behavior:"smooth"})}
+function renderResult(){const its=QZ.items,t=its.length,s=its.filter(x=>x.pick===corr(x.q)).length,pc=Math.round(s/t*100);
+ const by=[1,2,3].map(d=>{const a=its.filter(x=>x.q.d===d);return a.length?`<span class="dif dif${d}">${DN[d]}: ${a.filter(x=>x.pick===corr(x.q)).length}/${a.length}</span>`:""}).join("");
+ const wrong=its.filter(x=>x.pick!==corr(x.q));
+ $("stage").innerHTML=`<div class="card"><div class="cin qz">
+  <div class="score"><div style="font-size:40px">${pc>=90?"🏆":pc>=70?"🎉":pc>=50?"👍":"📚"}</div><div class="big">${s} / ${t}</div><p>${pc}% · ${pc>=90?"إتقان ممتاز":pc>=70?"فهم جيد، راجع ما أخطأت فيه":pc>=50?"تحتاج مراجعة بعض البطاقات":"ارجع إلى البطاقات ثم أعد المحاولة"}</p></div>
+  <div class="brk">${by}</div>
+  <div class="qact">${wrong.length?`<button class="pri" id="qRetryW">أعد الأسئلة الخاطئة (${wrong.length})</button>`:""}<button class="sec" id="qAgain">اختبار جديد</button><button class="sec" id="qCards">البطاقات</button></div>
+  <div style="margin-top:14px">${its.map((x,j)=>{const c=corr(x.q),ok=x.pick===c;return `<div class="rev"><div class="q">${ok?"✅":"❌"} ${j+1}. ${esc(x.q.q)} <span class="les">${lesTag(x.q.l)}</span></div>
+   <div class="a">${ok?`<span class="c">إجابتك: ${esc(x.q.o[c])}</span>`:`<span class="y">إجابتك: ${x.pick===null?"لم تُجب":esc(x.q.o[x.pick])}</span><br><span class="c">الصواب: ${esc(x.q.o[c])}</span>`}</div>
+   ${ok?"":`<div class="ex">${esc(x.q.e)}</div>`}</div>`}).join("")}</div>
+ </div></div>`;
+ if(wrong.length)$("qRetryW").onclick=()=>startQuiz(wrong.map(x=>x.q));
+ $("qAgain").onclick=()=>{QZ=null;renderQuiz()};$("qCards").onclick=()=>{VIEW="cards";render()}}
+function renderEssay(){const n=S.level,L=essOf(n);S.ans=S.ans||{};const A=S.ans[n]=S.ans[n]||[],tot=L.reduce((a,e)=>a+e.p,0);
+ $("stage").innerHTML=`<div class="card"><div class="cin qz">
+  <div class="meta"><span class="chap">مقالي</span><span class="pos">المستوى ${n} · ${LV().name} · ${qWord(L.length)} · ${tot} درجة</span></div>
+  <h2>أسئلة مقالية على «${LV().name}»</h2>
+  <div class="enote">اكتب كما تكتب في ورقة الاختبار: التعريف، ثم التفصيل، ثم الحكم ودليله أو رقم البند. أجب عمّا شئت منها، فالتصحيح يشمل ما أجبت عنه فقط. تُحفظ إجاباتك تلقائيًا في هذا المتصفح. وعند الانتهاء صدّر ملف التصحيح؛ <b>فيه نقاط الإجابة النموذجية للمصحِّح، فلا تفتحه قبل أن تنتهي</b>.</div>
+  ${L.map((e,i)=>`<div class="eq"><div class="h"><span>السؤال ${i+1} من ${L.length} · ${lesTag(e.l)}</span><span>${e.p} درجات</span></div><div class="t">${esc(e.q)}</div><textarea data-i="${i}" placeholder="اكتب إجابتك هنا…" aria-label="إجابة السؤال ${i+1}">${esc(A[i]||"")}</textarea><div class="wc" id="wc${i}"></div></div>`).join("")}
+  <div class="qact"><button class="pri" id="eDl">📥 تصدير ملف التصحيح (.md)</button><button class="sec" id="eCp">📋 نسخ أمر التصحيح</button></div>
+  <div class="sub"><span></span><button id="eClr" style="color:var(--rose)">مسح إجابات هذا المستوى</button></div>
+  <p class="small">ارفع الملف إلى Claude أو أي نموذج ذكاء اصطناعي، أو الصق المنسوخ في محادثة جديدة، فيصحح لك من المرجع المركّز ويعطيك الدرجة وملاحظاته.</p>
+ </div></div>`;
+ const wc=i=>{const k=(A[i]||"").trim().split(/\s+/).filter(Boolean).length;$("wc"+i).textContent=k?k+" كلمة":""};
+ let t;document.querySelectorAll(".eq textarea").forEach(ta=>{const i=+ta.dataset.i;wc(i);ta.oninput=()=>{A[i]=ta.value;wc(i);clearTimeout(t);t=setTimeout(save,400)}});
+ const ready=()=>{save();if(!A.some(x=>x&&x.trim())){toast("اكتب إجابة سؤال واحد على الأقل");return null}return essayMd(n)};
+ $("eDl").onclick=()=>{const md=ready();if(!md)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown;charset=utf-8"}));a.download="تصحيح-مقالي-المستوى-"+n+"-"+new Date().toISOString().slice(0,10)+".md";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+ $("eCp").onclick=async()=>{const md=ready();if(!md)return;let ok=false;try{await navigator.clipboard.writeText(md);ok=true}catch(e){}
+  if(!ok){try{const x=document.createElement("textarea");x.value=md;document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e){}}
+  $("eCp").textContent=ok?"✓ نُسخ، الصقه في محادثة جديدة":"تعذّر النسخ؛ استعمل التصدير"};
+ $("eClr").onclick=()=>{if(!confirm("تُمسح كل إجاباتك المقالية في هذا المستوى. متأكد؟"))return;S.ans[n]=[];save();renderEssay()}}
+function essayMd(n){const L=essOf(n),A=S.ans[n]||[],today=new Date().toISOString().slice(0,10);
+ const done=L.map((e,i)=>Object.assign({no:i+1,a:(A[i]||"").trim()},e)).filter(e=>e.a),tot=done.reduce((a,e)=>a+e.p,0);
+ const o=["# طلب تصحيح: الأسئلة المقالية للمستوى "+n+" («"+LV().name+"») من بطاقات التمويل الإسلامي","","> مقرر التمويل والمصارف الإسلامية · ماجستير الاقتصاد الإسلامي · "+today,"",
+ "## تعليماتك أيها المصحِّح","","أنت أستاذ مصحِّح لهذا المقرر. صحّح إجابات الطالب المقالية أدناه تصحيحًا عادلًا ودقيقًا، ملتزمًا بما يلي:","",
+ "1. **مرجعك** هو «نقاط الإجابة النموذجية» ثم «المرجع المركّز» المرفقان في آخر هذا الملف. وتُقبل المعلومة الصحيحة من خارجهما مع التنبيه على ذلك، ولا تُقبل المخالفة لهما.",
+ "2. **قيّم المعنى لا اللفظ**، ووزّع درجة كل سؤال على نقاطه كما هو مبيَّن فيها. ويُخصم على الخطأ في الحكم أكثر مما يُخصم على النقص في التفصيل. وإذا اختلف مجموع الدرجات المذكورة في النقاط عن درجة السؤال فوزّعها بالنسبة.",
+ "3. **لكل سؤال اكتب:** الدرجة (مثل 3.5 / 5)، وما أصاب فيه، وما نقص أو أخطأ مع رقم البند أو القرار، ثم إجابة نموذجية موجزة في سطرين أو ثلاثة.",
+ "4. أجاب الطالب عن "+done.length+" من "+L.length+" أسئلة هذا المستوى، **فصحّح ما أجاب عنه فقط**. وفي الختام اكتب المجموع من "+tot+"، وتقديرًا عامًا، وأهم ثلاث نقاط ضعف، وأقسام المرجع التي يراجعها.",
+ "5. اكتب بالعربية، بأسلوب واضح مختصر، ولا تُعِد نسخ الأسئلة.","","## الأسئلة المقالية وإجابات الطالب",""];
+ done.forEach(e=>o.push("### السؤال "+e.no+" ("+e.p+" درجات · "+lesTag(e.l)+")","","**السؤال:** "+e.q,"","**إجابة الطالب:**","",e.a.split("\n").map(x=>"> "+x).join("\n"),""));
+ o.push("## نقاط الإجابة النموذجية (للمصحِّح وحده)","");
+ done.forEach(e=>{o.push("### السؤال "+e.no+" ("+e.p+" درجات)","");e.k.forEach(k=>o.push("- "+k));o.push("")});
+ o.push("---","","## المرجع المركّز للمقرر (مرجع التصحيح)","",REF_MD.replace(/^(#{1,5}) /gm,"#$1 "));
+ return o.join("\n")}
 window.__LEVELS=LEVELS;
 render();
 }
