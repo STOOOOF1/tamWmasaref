@@ -75,8 +75,6 @@ const standards = sections(stdHtml).map((s) => {
   const chip = strip((s.body.match(/<span class="chip">([\s\S]*?)<\/span>/) || [])[1] || '');
   return { title, chip, lessons: les ? [Number(les)] : [], html: `<section>${s.body}</section>` };
 });
-const addBody = (read('aaoifi-addendum.html').match(/<body>([\s\S]*?)<\/body>/) || [])[1] || '';
-standards.push({ title: 'ملحق: معايير الدرسين 9 و10 (40، 46، 17)', chip: 'ملحق', lessons: [9, 10], html: `<section>${addBody}</section>` });
 
 const DOCS = {
   memo: { name: 'المذكرة المدمجة', icon: '📘', items: memo },

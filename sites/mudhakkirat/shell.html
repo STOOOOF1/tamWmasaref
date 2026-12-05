@@ -235,7 +235,7 @@ function qHome(){
  const total=Object.values(QUIZ).reduce((a,b)=>a+b.length,0);
  $('paper').innerHTML=`<div class="qhome"><h2>🧪 اختبر نفسك</h2><p class="lead">أسئلة من المذكرة والملخص ومعايير أيوفي، لكل درس اختباره بمستويات صعوبة، مع تلميح وتحقق وشرح لكل سؤال. ويُحفظ أفضل نتيجة لك في المتصفح.</p>
  <div class="qlist">${items}<button class="qitem" data-l="all"><span class="n all">★</span><span class="tx"><b>الاختبار الشامل</b><small>٢٠ سؤالًا عشوائيًا من الدروس العشرة (من ${AR(total)})</small></span>${bestTag('all',20)}</button></div>
- <p class="small" style="color:var(--uimute);margin-top:14px">أسئلة الدرسين 9 و10 من المذكرة فقط؛ لأن أجوبة المعايير 40 و46 و17 غير متضمنة في الورقة، فابحثها في مصادرها.</p></div>`;
+ <p class="small" style="color:var(--uimute);margin-top:14px">الأسئلة المبدوءة بـ«تطبيق:» حالات عملية على صورة أسئلة الاختبار، وأسئلة المعايير 40 و46 و17 أجوبتها في ورقة المعايير.</p></div>`;
  $('paper').querySelectorAll('.qitem').forEach(b=>b.onclick=()=>{qLesson=b.dataset.l==='all'?'all':+b.dataset.l;qDiff=0;QZ=null;render();scrollTo({top:0});});
 }
 function qSetup(){
