@@ -310,12 +310,15 @@ function qEnd(){
 }
 
 /* ===== الاختبار النهائي التجريبي والأسئلة المقالية ===== */
+function mockPick(){const all=Object.entries(QUIZ).flatMap(([l,qs])=>qs.map(q=>Object.assign({l:+l},q))),ap=q=>/^تطبيق/.test(q.q)||q.d>=2,out=[];
+ for(const l of Object.keys(QUIZ).map(Number)){const L=all.filter(q=>q.l===l),A=shuf(L.filter(ap)),R=shuf(L.filter(q=>!ap(q)));out.push(...A.concat(R).slice(0,2));}
+ return shuf(out).slice(0,20);}
 function essList(){if(isMock())return MK().e.map(([l,i])=>Object.assign({l},ESSAY[l][i],{p:5}));return (ESSAY[qLesson]||[]).map(e=>Object.assign({l:qLesson},e));}
 function mockSetup(){const m=MK(),r=S.mock[m.id],ea=(S.ans[m.id]||[]).filter(x=>x&&x.trim()).length;
  $('paper').innerHTML=`<div class="qsetup"><h2>${esc(m.name)}</h2><p style="color:var(--uimute);margin:4px 0 0">على ضابط الاختبار النهائي كما أعلنه الدكتور: ٤٠ درجة موضوعية على نمط التطبيقات، و٢٠ درجة مقالية في المفاهيم والضوابط والتساؤلات.</p>
- <div class="parts"><div class="part"><h3>الجزء الأول: موضوعي (٤٠ درجة)</h3><p>٢٠ سؤالًا تطبيقيًا عشوائيًا من الدروس العشرة، لكل سؤال درجتان، ويُصحَّح هنا فورًا.${r?' آخر نتيجة: <b>'+AR(r.s*2)+' من ٤٠</b> ('+r.at+').':''}</p><button class="btn p" id="mMcq">${r?'أعد الجزء الموضوعي':'ابدأ الجزء الموضوعي'} ←</button></div>
+ <div class="parts"><div class="part"><h3>الجزء الأول: موضوعي (٤٠ درجة)</h3><p>٢٠ سؤالًا تطبيقيًا: سؤالان من كل درس من الدروس العشرة، لكل سؤال درجتان، ويُصحَّح هنا فورًا.${r?' آخر نتيجة: <b>'+AR(r.s*2)+' من ٤٠</b> ('+r.at+').':''}</p><button class="btn p" id="mMcq">${r?'أعد الجزء الموضوعي':'ابدأ الجزء الموضوعي'} ←</button></div>
  <div class="part"><h3>الجزء الثاني: مقالي (٢٠ درجة)</h3><p>٤ أسئلة، لكل سؤال ٥ درجات. تكتب إجاباتك ثم تصدّر ملف التصحيح.${ea?' كتبت '+AR(ea)+' من ٤.':''}</p><button class="btn p" id="mEss">اكتب الإجابات المقالية ←</button></div></div></div>`;
- $('mMcq').onclick=()=>startQuiz(shuf(pool()).slice(0,20));$('mEss').onclick=()=>{QZ={essay:true};render();scrollTo({top:0});};}
+ $('mMcq').onclick=()=>startQuiz(mockPick());$('mEss').onclick=()=>{QZ={essay:true};render();scrollTo({top:0});};}
 function essayRun(){const key=String(qLesson),L=essList(),A=S.ans[key]=S.ans[key]||[],tot=L.reduce((a,e)=>a+e.p,0);
  $('paper').innerHTML=`<div class="qsetup essay"><h2>✍️ ${isMock()?'الجزء المقالي: ':'الأسئلة المقالية: '}${esc(qName())}</h2>
  <div class="note">اكتب كما تكتب في ورقة الاختبار: التعريف، ثم التفصيل، ثم الحكم ودليله أو رقم البند. تُحفظ إجاباتك تلقائيًا في هذا المتصفح. وعند الانتهاء صدّر ملف التصحيح؛ <b>فيه نقاط الإجابة النموذجية للمصحِّح، فلا تفتحه قبل أن تنتهي</b>.</div>
