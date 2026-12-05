@@ -75,8 +75,6 @@ const standards = sections(stdHtml).map((s) => {
   const chip = strip((s.body.match(/<span class="chip">([\s\S]*?)<\/span>/) || [])[1] || '');
   return { title, chip, lessons: les ? [Number(les)] : [], html: `<section>${s.body}</section>` };
 });
-const addBody = (read('aaoifi-addendum.html').match(/<body>([\s\S]*?)<\/body>/) || [])[1] || '';
-standards.push({ title: 'ملحق: معايير الدرسين 9 و10 (40، 46، 17)', chip: 'ملحق', lessons: [9, 10], html: `<section>${addBody}</section>` });
 
 const DOCS = {
   memo: { name: 'المذكرة المدمجة', icon: '📘', items: memo },
@@ -105,3 +103,8 @@ const out = shell
   .replace('<!--TEMPLATES-->', () => templates);
 fs.writeFileSync(path.join(__dirname, 'index.html'), out);
 console.log('built sites/mudhakkirat/index.html:', Object.entries(DOCS).map(([k, d]) => `${k}=${d.items.length}`).join(' '));
+
+// ===== المرجع المركز: يُضمَّن في ref-data.js ليُرفق بملف التصحيح =====
+const refMd = fs.readFileSync(path.join(__dirname, '../../files/المرجع-المركز.md'), 'utf8');
+fs.writeFileSync(path.join(__dirname, 'ref-data.js'), `/* مولَّد من files/المرجع-المركز.md بواسطة build.js؛ لا تعدّله يدويًا */\nconst REF_MD = ${JSON.stringify(refMd)};\n`);
+console.log('built sites/mudhakkirat/ref-data.js:', refMd.length, 'chars');

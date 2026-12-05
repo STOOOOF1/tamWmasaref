@@ -103,6 +103,19 @@ aside.side a.on{background:var(--t2);color:var(--t);font-weight:700}
 .review .it.bad{border-color:#efc9c9;background:#fffafa}
 .review .it .a{color:var(--ok);font-weight:700}
 .review .it .y{color:var(--bad)}
+.qsec{margin:18px 0 6px;color:var(--t);font-size:17px}
+.qitem .n.mock{background:#6b4f12}
+.parts{display:grid;gap:10px;margin-top:12px}
+.part{border:1.5px solid var(--uline);border-radius:14px;padding:12px;background:#fff}
+.part h3{margin:0 0 4px;color:var(--t);font-size:17px}
+.part p{margin:0 0 8px;color:var(--uimute);font-size:14.5px}
+.essay .eq{border:1.5px solid var(--uline);border-radius:14px;padding:12px;background:#fff;margin:12px 0}
+.essay .eq .h{display:flex;justify-content:space-between;gap:8px;color:var(--uimute);font-size:13.5px;margin-bottom:4px}
+.essay .eq .t{font-weight:700;font-size:calc(16.5px*var(--fs));line-height:1.7}
+.essay textarea{width:100%;min-height:140px;margin-top:8px;border:1.5px solid var(--uline);border-radius:10px;padding:10px;font:inherit;font-size:calc(16px*var(--fs));line-height:1.8;resize:vertical;background:#fffdf8;color:var(--ui)}
+.essay textarea:focus{outline:2px solid var(--t);border-color:var(--t)}
+.essay .wc{font-size:12.5px;color:var(--uimute);margin-top:2px}
+.note{background:var(--g2);color:#6b4f12;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin:10px 0}
 .empty{color:var(--uimute);text-align:center;padding:20px}
 footer.f{color:var(--uimute);font-size:13.5px;text-align:center;padding:0 0 30px}
 footer.f a{color:var(--t)}
@@ -157,27 +170,30 @@ body.quiz .totop{display:none}
 
 <!--TEMPLATES-->
 <script src="quiz-data.js"></script>
+<script src="essay-data.js"></script>
+<script src="ref-data.js"></script>
 <script>
 /*DOCS_META*/
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AR=n=>String(n);
 const KEY='tamWmasaref-mudhakkirat-v1';
-let S={view:'memo',pos:{memo:0,summary:0,standards:0},fs:1,best:{}};
+let S={view:'memo',pos:{memo:0,summary:0,standards:0},fs:1,best:{},ans:{},mock:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+S.ans=S.ans||{};S.mock=S.mock||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 let QZ=null,qLesson=null,qDiff=0;
 
 /* ===== الرابط: #memo/3 أو #quiz/5 ===== */
 function readHash(){const [v,n]=decodeURIComponent(location.hash.slice(1)).split('/');
  if(DOCS[v]){S.view=v;const i=+n;if(n!==undefined&&i>=0&&i<DOCS[v].items.length)S.pos[v]=i;}
- else if(v==='quiz'){S.view='quiz';QZ=null;qLesson=n?(n==='all'?'all':+n):null;}}
+ else if(v==='quiz'){S.view='quiz';QZ=null;qLesson=n?(n==='all'||/^m\d$/.test(n)?n:+n):null;}}
 function setHash(){const h=S.view==='quiz'?'quiz'+(qLesson?'/'+qLesson:''):S.view+'/'+S.pos[S.view];if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);}
 
 function renderDocs(){
  const tabs=Object.entries(DOCS).map(([k,d])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${d.icon} ${d.name}<small>${AR(d.items.length)} أقسام</small></button>`).join('');
  const total=Object.values(QUIZ).reduce((a,b)=>a+b.length,0);
- $('docs').innerHTML=tabs+`<button data-v="quiz" class="${S.view==='quiz'?'on':''}">🧪 الاختبارات<small>${AR(total)} سؤالًا</small></button>`;
+ $('docs').innerHTML=tabs+`<button data-v="quiz" class="${S.view==='quiz'?'on':''}">🧪 الاختبارات<small>${AR(total)} موضوعي · ${AR(Object.values(ESSAY).reduce((x,y)=>x+y.length,0))} مقالي</small></button>`;
  $('docs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;if(S.view==='quiz'){QZ=null;qLesson=null;}render();scrollTo({top:0});});
 }
 function applyFs(){document.documentElement.style.setProperty('--fs',S.fs);}
@@ -218,14 +234,16 @@ function renderDoc(){
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const corr=q=>q.a===undefined?0:q.a;
 const DN={1:'سهل',2:'متوسط',3:'صعب'};
-function pool(){return qLesson==='all'?Object.entries(QUIZ).flatMap(([l,qs])=>qs.map(q=>Object.assign({l:+l},q))):(QUIZ[qLesson]||[]).map(q=>Object.assign({l:qLesson},q));}
-function qName(){return qLesson==='all'?'الاختبار الشامل':'الدرس '+AR(qLesson)+': '+LESSON_NAMES[qLesson];}
+const isMock=()=>/^m\d$/.test(String(qLesson));const MK=()=>MOCKS.find(m=>m.id===qLesson);
+function pool(){if(isMock()){const all=Object.entries(QUIZ).flatMap(([l,qs])=>qs.map(q=>Object.assign({l:+l},q)));const ap=all.filter(q=>/^تطبيق/.test(q.q)||q.d>=2);return ap.length>=20?ap:all;}return qLesson==='all'?Object.entries(QUIZ).flatMap(([l,qs])=>qs.map(q=>Object.assign({l:+l},q))):(QUIZ[qLesson]||[]).map(q=>Object.assign({l:qLesson},q));}
+function qName(){if(isMock())return MK().name;return qLesson==='all'?'الاختبار الشامل':'الدرس '+AR(qLesson)+': '+LESSON_NAMES[qLesson];}
 function renderQuiz(){
  $('layout').style.display='block';$('toc').style.display='none';
  $('bar').innerHTML=`<button id="qback" ${qLesson?'':'disabled'}>→ الاختبارات</button><span style="flex:1;font-weight:700;color:var(--t);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${qLesson?esc(qName()):'اختر درسًا'}</span>${fsBtns()}`;
  $('qback').onclick=()=>{QZ=null;qLesson=null;render();};bindFs();
  if(!qLesson)return qHome();
- if(!QZ)return qSetup();
+ if(!QZ)return isMock()?mockSetup():qSetup();
+ if(QZ.essay)return essayRun();
  if(QZ.done)return qEnd();
  qRun();
 }
@@ -233,18 +251,23 @@ function bestTag(key,n){const b=S.best[key];if(b===undefined)return `<span class
 function qHome(){
  const items=Object.keys(QUIZ).map(l=>`<button class="qitem" data-l="${l}"><span class="n">${AR(l)}</span><span class="tx"><b>${esc(LESSON_NAMES[l])}</b><small>${AR(QUIZ[l].length)} سؤالًا · سهل ومتوسط وصعب</small></span>${bestTag(l,QUIZ[l].length)}</button>`).join('');
  const total=Object.values(QUIZ).reduce((a,b)=>a+b.length,0);
+ const mocks=MOCKS.map((m,i)=>{const r=S.mock[m.id];return `<button class="qitem" data-l="${m.id}"><span class="n mock">${i+1}</span><span class="tx"><b>${esc(m.name)}</b><small>على ضابط الدكتور: ٢٠ سؤالًا تطبيقيًا (٤٠ درجة) + ٤ مقالية (٢٠ درجة)</small></span><span class="best ${r?'ok':''}">${r?'الموضوعي: '+r.s*2+'/٤٠':'٦٠ درجة'}</span></button>`;}).join('');
  $('paper').innerHTML=`<div class="qhome"><h2>🧪 اختبر نفسك</h2><p class="lead">أسئلة من المذكرة والملخص ومعايير أيوفي، لكل درس اختباره بمستويات صعوبة، مع تلميح وتحقق وشرح لكل سؤال. ويُحفظ أفضل نتيجة لك في المتصفح.</p>
+ <h3 class="qsec">🎓 الاختبار النهائي التجريبي</h3><div class="qlist">${mocks}</div>
+ <h3 class="qsec">📚 اختبارات الدروس (موضوعي + مقالي)</h3>
  <div class="qlist">${items}<button class="qitem" data-l="all"><span class="n all">★</span><span class="tx"><b>الاختبار الشامل</b><small>٢٠ سؤالًا عشوائيًا من الدروس العشرة (من ${AR(total)})</small></span>${bestTag('all',20)}</button></div>
- <p class="small" style="color:var(--uimute);margin-top:14px">أسئلة الدرسين 9 و10 من المذكرة فقط؛ لأن أجوبة المعايير 40 و46 و17 غير متضمنة في الورقة، فابحثها في مصادرها.</p></div>`;
- $('paper').querySelectorAll('.qitem').forEach(b=>b.onclick=()=>{qLesson=b.dataset.l==='all'?'all':+b.dataset.l;qDiff=0;QZ=null;render();scrollTo({top:0});});
+ <div class="note">✍️ <b>المقالي والتصحيح:</b> تكتب إجاباتك المقالية هنا، ثم تصدّرها في ملف واحد فيه أمر التصحيح ونقاط الإجابة النموذجية والمرجع المركز، فترفعه أو تلصقه في أي نموذج ذكاء اصطناعي ليصححه. <a href="../../files/%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D8%B9-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2.md" download>📥 تنزيل المرجع المركّز (Markdown)</a></div>
+ <p class="small" style="color:var(--uimute);margin-top:14px">الأسئلة المبدوءة بـ«تطبيق:» حالات عملية على صورة أسئلة الاختبار، وأسئلة المعايير 40 و46 و17 أجوبتها في ورقة المعايير.</p></div>`;
+ $('paper').querySelectorAll('.qitem').forEach(b=>b.onclick=()=>{qLesson=(b.dataset.l==='all'||/^m\d$/.test(b.dataset.l))?b.dataset.l:+b.dataset.l;qDiff=0;QZ=null;render();scrollTo({top:0});});
 }
 function qSetup(){
  const all=pool(),cnt=d=>all.filter(q=>!d||q.d===d).length;
  const isAll=qLesson==='all';
  $('paper').innerHTML=`<div class="qsetup"><h2>${esc(qName())}</h2><p style="color:var(--uimute);margin:4px 0 0">${isAll?'يُختار ٢٠ سؤالًا عشوائيًا من المستوى الذي تحدده.':'اختر مستوى الصعوبة، ثم ابدأ. الخيارات تُخلط في كل مرة.'}</p>
  <div class="chips" id="dchips">${[0,1,2,3].map(d=>`<button data-d="${d}" class="${qDiff===d?'on':''}">${d?DN[d]:'الكل'} (${AR(cnt(d))})</button>`).join('')}</div>
- <div class="qbtns"><button class="btn p" id="qStart" ${cnt(qDiff)?'':'disabled'}>ابدأ الاختبار ←</button>${isAll?'':`<a class="btn" href="#memo/${qLesson}">📘 راجع الدرس في المذكرة أولًا</a>`}</div></div>`;
+ <div class="qbtns"><button class="btn p" id="qStart" ${cnt(qDiff)?'':'disabled'}>ابدأ الاختبار ←</button>${isAll?'':`<a class="btn" href="#memo/${qLesson}">📘 راجع الدرس في المذكرة أولًا</a>`}</div>${!isAll&&ESSAY[qLesson]?`<div class="part" style="margin-top:16px"><h3>✍️ الأسئلة المقالية (${AR(ESSAY[qLesson].length)})</h3><p>مفاهيم وضوابط وتساؤلات من المعايير، مجموعها ${AR(ESSAY[qLesson].reduce((a,e)=>a+e.p,0))} درجة. تكتب إجاباتك ثم تصدّرها لنموذج ذكاء اصطناعي يصححها.</p><button class="btn p" id="qEss">اكتب الإجابات المقالية ←</button></div>`:''}</div>`;
  $('dchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{qDiff=+b.dataset.d;qSetup();});
+ if($('qEss'))$('qEss').onclick=()=>{QZ={essay:true};render();scrollTo({top:0});};
  $('qStart').onclick=()=>{let p=shuf(all.filter(q=>!qDiff||q.d===qDiff));if(isAll)p=p.slice(0,20);startQuiz(p);};
 }
 function startQuiz(list){QZ={items:list.map(q=>({q,ord:q.tf?q.o.map((_,i)=>i):shuf(q.o.map((_,i)=>i)),pick:null,checked:false,hint:false})),i:0,done:false};render();scrollTo({top:0});}
@@ -271,17 +294,65 @@ function qRun(){
 }
 function finishQuiz(){QZ.done=true;const s=QZ.items.filter(x=>x.pick===corr(x.q)).length,t=QZ.items.length,p=Math.round(s/t*100);
  if(!qDiff||qLesson==='all'){const key=String(qLesson);S.best[key]=Math.max(S.best[key]||0,p);save();}
+ if(isMock())S.mock[qLesson]={s,t,at:new Date().toISOString().slice(0,10),wrong:QZ.items.filter(x=>x.pick!==corr(x.q)).map(x=>({l:x.q.l,q:x.q.q,y:x.pick===null?'بلا إجابة':x.q.o[x.pick],c:x.q.o[corr(x.q)],e:x.q.e}))},save();
  QZ.score={s,t,p};render();scrollTo({top:0});}
 function qEnd(){
  const {s,t,p}=QZ.score,wrong=QZ.items.filter(x=>x.pick!==corr(x.q));
  const msg=p>=90?'ممتاز! أتقنت هذا الجزء.':p>=70?'جيد جدًا؛ راجع ما أخطأت فيه.':p>=50?'لا بأس؛ ارجع إلى الدرس ثم أعد المحاولة.':'راجع الدرس في المذكرة والملخص ثم أعد الاختبار.';
  const rev=QZ.items.map((x,i)=>{const ok=x.pick===corr(x.q);return `<div class="it ${ok?'':'bad'}"><b>${AR(i+1)}. ${esc(x.q.q)}</b><br>${ok?'':`<span class="y">إجابتك: ${x.pick===null?'بلا إجابة':esc(x.q.o[x.pick])}</span><br>`}<span class="a">✓ ${esc(x.q.o[corr(x.q)])}</span>${ok?'':`<br><span style="color:var(--uimute);font-size:14px">${esc(x.q.e)}</span>`}</div>`;}).join('');
  $('paper').innerHTML=`<div class="qend"><h2>نتيجتك في ${esc(qName())}</h2><p class="score">${AR(s)} <small>من ${AR(t)} · ${AR(p)}٪</small></p><p>${msg}${qDiff&&qLesson!=='all'?' <span style="color:var(--uimute);font-size:14px">(تُحفظ أفضل نتيجة لاختبار «الكل» فقط)</span>':''}</p>
+ ${isMock()?`<div class="note">درجتك في الجزء الموضوعي: <b>${AR(s*2)} من ٤٠</b>. انتقل الآن إلى الجزء المقالي، وستُضاف هذه النتيجة وأخطاؤها إلى ملف التصحيح.</div><div class="qbtns"><button class="btn p" id="toEss">الجزء المقالي ←</button></div>`:''}
  <div class="qbtns">${wrong.length?'<button class="btn p" id="qRetryW">أعد الأسئلة الخاطئة ('+AR(wrong.length)+')</button>':''}<button class="btn" id="qAgain">اختبار جديد</button>${qLesson!=='all'?`<a class="btn" href="#memo/${qLesson}">📘 راجع الدرس</a>`:''}<button class="btn" id="qHome">كل الاختبارات</button></div>
  <h3 style="color:var(--t);margin:20px 0 4px">مراجعة الإجابات</h3><div class="review">${rev}</div></div>`;
  if(wrong.length)$('qRetryW').onclick=()=>startQuiz(wrong.map(x=>x.q));
+ if($('toEss'))$('toEss').onclick=()=>{QZ={essay:true};render();scrollTo({top:0});};
  $('qAgain').onclick=()=>{QZ=null;render();};$('qHome').onclick=()=>{QZ=null;qLesson=null;render();};
 }
+
+/* ===== الاختبار النهائي التجريبي والأسئلة المقالية ===== */
+function essList(){if(isMock())return MK().e.map(([l,i])=>Object.assign({l},ESSAY[l][i],{p:5}));return (ESSAY[qLesson]||[]).map(e=>Object.assign({l:qLesson},e));}
+function mockSetup(){const m=MK(),r=S.mock[m.id],ea=(S.ans[m.id]||[]).filter(x=>x&&x.trim()).length;
+ $('paper').innerHTML=`<div class="qsetup"><h2>${esc(m.name)}</h2><p style="color:var(--uimute);margin:4px 0 0">على ضابط الاختبار النهائي كما أعلنه الدكتور: ٤٠ درجة موضوعية على نمط التطبيقات، و٢٠ درجة مقالية في المفاهيم والضوابط والتساؤلات.</p>
+ <div class="parts"><div class="part"><h3>الجزء الأول: موضوعي (٤٠ درجة)</h3><p>٢٠ سؤالًا تطبيقيًا عشوائيًا من الدروس العشرة، لكل سؤال درجتان، ويُصحَّح هنا فورًا.${r?' آخر نتيجة: <b>'+AR(r.s*2)+' من ٤٠</b> ('+r.at+').':''}</p><button class="btn p" id="mMcq">${r?'أعد الجزء الموضوعي':'ابدأ الجزء الموضوعي'} ←</button></div>
+ <div class="part"><h3>الجزء الثاني: مقالي (٢٠ درجة)</h3><p>٤ أسئلة، لكل سؤال ٥ درجات. تكتب إجاباتك ثم تصدّر ملف التصحيح.${ea?' كتبت '+AR(ea)+' من ٤.':''}</p><button class="btn p" id="mEss">اكتب الإجابات المقالية ←</button></div></div></div>`;
+ $('mMcq').onclick=()=>startQuiz(shuf(pool()).slice(0,20));$('mEss').onclick=()=>{QZ={essay:true};render();scrollTo({top:0});};}
+function essayRun(){const key=String(qLesson),L=essList(),A=S.ans[key]=S.ans[key]||[],tot=L.reduce((a,e)=>a+e.p,0);
+ $('paper').innerHTML=`<div class="qsetup essay"><h2>✍️ ${isMock()?'الجزء المقالي: ':'الأسئلة المقالية: '}${esc(qName())}</h2>
+ <div class="note">اكتب كما تكتب في ورقة الاختبار: التعريف، ثم التفصيل، ثم الحكم ودليله أو رقم البند. تُحفظ إجاباتك تلقائيًا في هذا المتصفح. وعند الانتهاء صدّر ملف التصحيح؛ <b>فيه نقاط الإجابة النموذجية للمصحِّح، فلا تفتحه قبل أن تنتهي</b>.</div>
+ ${L.map((e,i)=>`<div class="eq"><div class="h"><span>السؤال ${AR(i+1)} من ${AR(L.length)}${isMock()?' · الدرس '+AR(e.l):''}</span><span>${AR(e.p)} درجات</span></div><div class="t">${esc(e.q)}</div><textarea data-i="${i}" placeholder="اكتب إجابتك هنا…">${esc(A[i]||'')}</textarea><div class="wc" id="wc${i}"></div></div>`).join('')}
+ <div class="qbtns"><button class="btn p" id="eDl">📥 تصدير ملف التصحيح (.md)</button><button class="btn" id="eCp">📋 نسخ أمر التصحيح</button><span class="sp"></span><button class="btn" id="eBack">→ رجوع</button><button class="btn" id="eClr" style="color:var(--bad)">مسح الإجابات</button></div>
+ <p class="small" style="color:var(--uimute)">ارفع الملف إلى Claude أو أي نموذج ذكاء اصطناعي، أو الصق المنسوخ في محادثة جديدة، فيصحح لك من المرجع ويعطيك الدرجة من ${AR(isMock()?60:tot)} وملاحظاته.</p></div>`;
+ const wc=i=>{const n=(A[i]||'').trim().split(/\s+/).filter(Boolean).length;$('wc'+i).textContent=n?AR(n)+' كلمة':'';};
+ let t;document.querySelectorAll('.essay textarea').forEach(ta=>{const i=+ta.dataset.i;wc(i);ta.oninput=()=>{A[i]=ta.value;wc(i);clearTimeout(t);t=setTimeout(save,400);};});
+ $('eBack').onclick=()=>{save();QZ=null;render();};
+ $('eClr').onclick=()=>{if(!confirm('تُمسح كل إجاباتك المقالية في هذا الاختبار. متأكد؟'))return;S.ans[key]=[];save();essayRun();};
+ $('eDl').onclick=()=>{save();const md=exportMd(),name='تصحيح-'+(isMock()?MK().name:'الدرس-'+qLesson).replace(/\s+/g,'-')+'-'+new Date().toISOString().slice(0,10)+'.md';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
+ $('eCp').onclick=async()=>{save();const md=exportMd();let ok=false;try{await navigator.clipboard.writeText(md);ok=true;}catch(e){}
+  if(!ok){try{const x=document.createElement('textarea');x.value=md;document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove();}catch(e){}}
+  $('eCp').textContent=ok?'✓ نُسخ، الصقه في محادثة جديدة':'تعذّر النسخ؛ استعمل التصدير';};
+}
+function exportMd(){const key=String(qLesson),L=essList(),A=S.ans[key]||[],tot=L.reduce((a,e)=>a+e.p,0),mock=isMock(),r=mock?S.mock[key]:null,today=new Date().toISOString().slice(0,10);
+ const o=[];
+ o.push('# طلب تصحيح: '+qName(),'','> مقرر التمويل والمصارف الإسلامية · ماجستير الاقتصاد الإسلامي · '+today,'');
+ o.push('## تعليماتك أيها المصحِّح','',
+ 'أنت أستاذ مصحِّح لهذا المقرر. صحّح إجابات الطالب المقالية أدناه تصحيحًا عادلًا ودقيقًا، ملتزمًا بما يلي:','',
+ '1. **مرجعك** هو «نقاط الإجابة النموذجية» ثم «المرجع المركّز» المرفقان في آخر هذا الملف. وتُقبل المعلومة الصحيحة من خارجهما مع التنبيه على ذلك، ولا تُقبل المخالفة لهما.',
+ '2. **قيّم المعنى لا اللفظ**، ووزّع درجة كل سؤال على نقاطه كما هو مبيَّن فيها. ويُخصم على الخطأ في الحكم أكثر مما يُخصم على النقص في التفصيل. وإذا اختلف مجموع الدرجات المذكورة في النقاط عن درجة السؤال فوزّعها بالنسبة.',
+ '3. **لكل سؤال اكتب:** الدرجة (مثل 3.5 / 5)، وما أصاب فيه، وما نقص أو أخطأ مع رقم البند أو القرار، ثم إجابة نموذجية موجزة في سطرين أو ثلاثة.',
+ '4. **في الختام اكتب:** المجموع'+(mock?' (المقالي من 20، ومعه الموضوعي من 40، فالمجموع من 60)':' من '+tot)+'، وتقديرًا عامًا، وأهم ثلاث نقاط ضعف، وأقسام المرجع التي يراجعها.',
+ '5. السؤال الذي لم يُجب عنه درجته صفر، واذكر له الإجابة النموذجية كاملة.',
+ '6. اكتب بالعربية، بأسلوب واضح مختصر، ولا تُعِد نسخ الأسئلة.','');
+ if(mock){o.push('## الجزء الموضوعي (صُحِّح آليًا في الموقع)','');
+  if(r){o.push('- النتيجة: '+r.s+' من '+r.t+' سؤالًا = **'+(r.s*2)+' من 40** ('+r.at+')','');
+   if(r.wrong.length){o.push('الأسئلة التي أخطأ فيها؛ اشرح له باختصار سبب الصواب في كل منها:','');r.wrong.forEach((w,i)=>o.push((i+1)+'. (الدرس '+w.l+') '+w.q,'   - إجابته: '+w.y,'   - الصواب: '+w.c,'   - التعليل المحفوظ: '+w.e));o.push('');}}
+  else o.push('لم يؤدِّ الطالب الجزء الموضوعي بعد؛ فصحّح المقالي وحده من 20.','');}
+ o.push('## الأسئلة المقالية وإجابات الطالب','');
+ L.forEach((e,i)=>{const a=(A[i]||'').trim();o.push('### السؤال '+(i+1)+' ('+e.p+' درجات · الدرس '+e.l+')','','**السؤال:** '+e.q,'','**إجابة الطالب:**','',a?a.split('\n').map(x=>'> '+x).join('\n'):'> (لم يُجب)','');});
+ o.push('## نقاط الإجابة النموذجية (للمصحِّح وحده)','');
+ L.forEach((e,i)=>{o.push('### السؤال '+(i+1)+' ('+e.p+' درجات)','');e.k.forEach(k=>o.push('- '+k));o.push('');});
+ o.push('---','','## المرجع المركّز للمقرر (مرجع التصحيح)','',REF_MD.replace(/^(#{1,5}) /gm,'#$1 '));
+ return o.join('\n');}
 
 function render(){document.body.classList.toggle('quiz',S.view==='quiz');renderDocs();if(S.view==='quiz')renderQuiz();else renderDoc();setHash();save();}
 addEventListener('hashchange',()=>{readHash();render();scrollTo({top:0});});
